@@ -184,8 +184,8 @@ img {
   font-size: 1.8rem;
 }
 
-.search-icon {
-  font-size: 2.1rem;
+.search-icon img {
+  display: block;
 }
 
 /* =========================================
@@ -222,10 +222,9 @@ img {
   border-color: var(--color-accent);
 }
 
-.search-box > span {
+.search-box > img {
   flex: 0 0 auto;
-  font-size: 1.8rem;
-  line-height: 1;
+  opacity: 0.8;
 }
 
 .search-box input {
@@ -302,25 +301,6 @@ img {
   filter: brightness(1.1);
 }
 
-.mood-symbol {
-  color: var(--color-accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 38px;
-  font-size: 2rem;
-  line-height: 1.2;
-}
-
-.mood-comfort,
-.mood-funny,
-.mood-scary,
-.mood-romantic,
-.mood-thought,
-.mood-mystery {
-  background: linear-gradient(145deg, var(--color-surface-raised), var(--color-surface) 85%);
-}
-
 /* =========================================
    6. TITRES DE SECTIONS
    ========================================= */
@@ -361,7 +341,7 @@ img {
 
 .film-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: var(--space-3) var(--space-2);
   width: 100%;
@@ -414,7 +394,7 @@ img {
   width: 100%;
   min-width: 0;
   min-height: 0;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 2 / 3;
   padding: 10px 5px;
   overflow: hidden;
   isolation: isolate;
@@ -436,7 +416,12 @@ img {
 }
 
 .poster.has-image::before {
-  background: linear-gradient(180deg, transparent 42%, var(--color-bg) 100%);
+  background: none;
+}
+
+/* Sur une vraie affiche, le titre est déjà imprimé : on cache l'étiquette */
+.poster.has-image .poster-label {
+  display: none;
 }
 
 .poster-image {
@@ -544,15 +529,6 @@ img {
   border-color: var(--color-accent);
 }
 
-.filter-chip[data-mood] {
-  border-color: var(--color-border);
-  background: var(--color-surface);
-}
-
-.filter-chip[data-mood]:hover {
-  border-color: var(--color-accent);
-}
-
 .filter-chip[aria-pressed="true"] {
   border-color: var(--color-accent);
   background: var(--color-accent);
@@ -608,10 +584,11 @@ img {
 
 .detail-poster {
   position: relative;
-  width: 100%;
+  width: min(100%, 280px);
   min-width: 0;
   min-height: 0;
-  aspect-ratio: 16 / 9;
+  margin-inline: auto;
+  aspect-ratio: 2 / 3;
   overflow: hidden;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-large);
@@ -741,9 +718,35 @@ img {
   font-size: 0.75rem;
 }
 
-.nav-item span {
-  font-size: 1.5rem;
-  line-height: 1.2;
+/* Icônes SVG de la navigation : le mot est à côté, donc alt="" */
+.nav-icone {
+  display: block;
+  width: 24px;
+  height: 24px;
+  opacity: 0.8;
+}
+
+.nav-item.active .nav-icone,
+.nav-item:hover .nav-icone {
+  opacity: 1;
+}
+
+/* Message du bouton Profil, écrit dans la page au lieu d'un alert */
+.nav-message {
+  position: fixed;
+  z-index: 11;
+  right: var(--space-2);
+  bottom: calc(84px + env(safe-area-inset-bottom));
+  left: var(--space-2);
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-card);
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+  text-align: center;
+  animation: apparaitre 0.25s ease-out;
 }
 
 .nav-item:hover {
@@ -778,10 +781,6 @@ img {
     min-height: 100px;
     padding: 8px 3px;
     font-size: 0.68rem;
-  }
-
-  .mood-symbol {
-    font-size: 1.7rem;
   }
 
   .film-grid {
@@ -842,6 +841,12 @@ img {
     font-size: var(--font-size-small);
   }
 
+  .nav-message {
+    position: static;
+    width: min(calc(100% - 40px), var(--page-width));
+    margin: 24px auto 0;
+  }
+
   .bottom-nav {
     position: static;
     width: min(calc(100% - 40px), var(--page-width));
@@ -852,9 +857,9 @@ img {
   }
 }
 
-@media (min-width: 768px) {
+@media (min-width: 600px) {
   .film-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
@@ -873,7 +878,7 @@ img {
   }
 
   .film-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-3) var(--space-2);
   }
 
@@ -1022,7 +1027,392 @@ button:hover {
     animation: none;
   }
 
-  #erreurs:not(:empty) {
+  #erreurs:not(:empty),
+  .nav-message {
     animation: none;
+  }
+}
+
+
+/* =========================================
+   18. ICÔNES DES MOODS, NOTES ET BANDES-ANNONCES
+   ========================================= */
+
+/* Icônes dessinées pour CineMood (dossier icones/moods) */
+.mood-icone {
+  display: block;
+  width: 44px;
+  height: 44px;
+  transition: transform 0.2s ease;
+}
+
+.mood-tile:hover .mood-icone {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+/* Note AlloCiné en haut à droite de l'affiche */
+.poster-note {
+  position: absolute;
+  z-index: 2;
+  top: 6px;
+  right: 6px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+/* L'accueil reçoit 10 films ; on en montre 6, 8 ou 10 selon la largeur */
+.home-grid .film-card:nth-child(n + 7) {
+  display: none;
+}
+
+/* Bloc de la note dans la fiche détaillée */
+.rating-block {
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.rating-value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: 1rem;
+}
+
+.rating-value strong {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.rating-source {
+  margin: 6px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+}
+
+.rating-source a {
+  color: var(--color-accent);
+}
+
+/* Étoiles : une couche pâle, et par-dessus une couche rose coupée selon la note */
+.stars {
+  position: relative;
+  display: inline-block;
+  color: rgb(255 170 192 / 0.3);
+  font-size: 1.2rem;
+  letter-spacing: 2px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.stars::before {
+  position: absolute;
+  inset: 0;
+  width: calc(var(--note) * 100%);
+  overflow: hidden;
+  color: var(--color-accent);
+  content: "★★★★★";
+}
+
+/* Bande-annonce : image cliquable, puis vidéo */
+.trailer-section {
+  margin-top: var(--space-2);
+}
+
+.trailer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.trailer iframe,
+.trailer-play,
+.trailer-play img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.trailer-play {
+  position: relative;
+  padding: 0;
+  background: transparent;
+}
+
+.trailer-play img {
+  object-fit: cover;
+}
+
+.trailer-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding-left: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: 1.8rem;
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s ease;
+}
+
+.trailer-play:hover .trailer-icon {
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.trailer-play:hover {
+  box-shadow: none;
+}
+
+#trailer-link a {
+  color: var(--color-accent);
+}
+
+/* Crédits en bas de page */
+.credits {
+  margin: var(--space-2) auto 0;
+  padding: 0 20px var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* Barre du bas cachée sur la fiche détaillée (téléphone) */
+.bottom-nav.nav-cachee {
+  display: none;
+}
+
+/* La colonne de filtres est un simple bloc sur téléphone */
+.sidebar-title {
+  margin: 16px 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-small);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.search-sidebar .filter-list {
+  margin-top: 8px;
+}
+
+@media (min-width: 600px) {
+  .home-grid .film-card:nth-child(n + 7) {
+    display: none;
+  }
+
+  .bottom-nav.nav-cachee {
+    display: grid;
+  }
+}
+
+/* =========================================
+   19. ORDINATEUR (1024 PX ET PLUS)
+   ========================================= */
+
+@media (min-width: 900px) {
+  .mood-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .home-grid .film-card:nth-child(n + 7) {
+    display: block;
+  }
+
+  .home-grid .film-card:nth-child(n + 9) {
+    display: none;
+  }
+
+  /* Fiche détaillée : affiche à gauche, informations à droite */
+  .detail-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  .detail-layout .detail-poster {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    max-height: none;
+  }
+
+  .detail-content {
+    padding-top: 0;
+  }
+
+  .detail-content h1 {
+    margin-top: 0;
+  }
+
+  .detail-content .primary-button,
+  .detail-content .secondary-button {
+    display: inline-flex;
+    width: auto;
+    margin-right: var(--space-1);
+  }
+
+  .trailer-section {
+    max-width: 900px;
+    margin-top: var(--space-4);
+  }
+
+  /* Recherche : filtres dans une colonne à gauche */
+  .search-layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-4);
+    margin-top: var(--space-3);
+  }
+
+  .search-sidebar {
+    position: sticky;
+    top: 96px;
+  }
+
+  .search-sidebar .sidebar-title {
+    margin-top: 0;
+  }
+
+  .search-sidebar .filter-list {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 0;
+  }
+
+  .search-sidebar .filter-chip {
+    justify-content: flex-start;
+  }
+
+  .search-results .film-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --page-width: 1200px;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+
+  /* En-tête fixe ; la navigation s'y place, à droite */
+  .topbar {
+    position: sticky;
+    z-index: 9;
+    top: 0;
+    justify-content: flex-start;
+    min-height: 76px;
+    background: var(--color-bg);
+  }
+
+  .site-footer {
+    position: static;
+  }
+
+  .bottom-nav,
+  .bottom-nav.nav-cachee {
+    position: fixed;
+    z-index: 10;
+    top: 14px;
+    right: max(28px, calc((100% - var(--page-width)) / 2 + 28px));
+    bottom: auto;
+    left: auto;
+    display: flex;
+    gap: 4px;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+
+  .nav-item {
+    flex-direction: row;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 16px;
+    font-size: 0.95rem;
+  }
+
+  .nav-icone {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* La recherche est déjà dans la navigation */
+  .search-icon {
+    display: none;
+  }
+
+  /* Le message du bouton Profil s'affiche sous l'en-tête */
+  .nav-message {
+    position: fixed;
+    top: 84px;
+    right: max(28px, calc((100% - var(--page-width)) / 2 + 28px));
+    left: auto;
+    width: auto;
+    margin: 0;
+  }
+
+  .mood-tile {
+    min-height: 150px;
+    font-size: 1rem;
+  }
+
+  .mood-icone {
+    width: 52px;
+    height: 52px;
+  }
+
+  .film-title {
+    font-size: var(--font-size-base);
+  }
+}
+
+@media (min-width: 1200px) {
+  .film-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .home-grid .film-card:nth-child(n + 9) {
+    display: block;
+  }
+
+  .search-results .film-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Moins de mouvement demandé : les nouveaux mouvements s'arrêtent aussi */
+@media (prefers-reduced-motion: reduce) {
+  .mood-icone,
+  .trailer-icon {
+    transition: none;
+  }
+
+  .mood-tile:hover .mood-icone {
+    transform: none;
   }
 }

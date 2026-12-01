@@ -50,28 +50,47 @@ function creerCarte(film) {
   const bouton = document.createElement("button");
   bouton.type = "button";
   bouton.className = "film-card-button";
-  bouton.setAttribute("aria-label", "Voir les détails de " + film.titre);
+  let etiquetteBouton = "Voir les détails de " + film.titre;
+  if (typeof film.note === "number") {
+    etiquetteBouton += ", noté " + formaterNote(film.note) + " sur 5";
+  }
+  bouton.setAttribute("aria-label", etiquetteBouton);
 
   const affiche = document.createElement("span");
   affiche.className = "poster has-image";
   affiche.setAttribute("aria-hidden", "true");
 
-  const image = document.createElement("img");
-  image.className = "poster-image";
-  image.src = film.affiche;
-  image.alt = "";
-  image.loading = "lazy";
-
-  image.addEventListener("error", () => {
-    image.remove();
-    affiche.classList.remove("has-image");
-  });
-
   const etiquette = document.createElement("span");
   etiquette.className = "poster-label";
   etiquette.textContent = film.titre.toUpperCase();
 
-  affiche.append(image, etiquette);
+  // Une fiche proposée par le formulaire n'a pas d'affiche : on garde le dégradé.
+  if (film.affiche) {
+    const image = document.createElement("img");
+    image.className = "poster-image";
+    image.src = film.affiche;
+    image.alt = "";
+    image.loading = "lazy";
+
+    image.addEventListener("error", () => {
+      image.remove();
+      affiche.classList.remove("has-image");
+    });
+
+    affiche.append(image);
+  } else {
+    affiche.classList.remove("has-image");
+  }
+
+  affiche.append(etiquette);
+
+  // Note des spectateurs AlloCiné, en haut à droite de l'affiche
+  if (typeof film.note === "number") {
+    const note = document.createElement("span");
+    note.className = "poster-note";
+    note.textContent = "★ " + formaterNote(film.note);
+    affiche.append(note);
+  }
 
   const titre = document.createElement("span");
   titre.className = "film-title";
@@ -105,13 +124,39 @@ function afficherLieux(liste) {
   }
 }
 
-// Les trois premiers films sur l'accueil
+// L'accueil montre les 10 films les mieux notés.
+// Le CSS en cache une partie sur les petits écrans.
 function afficherAccueil() {
   homeFilms.textContent = "";
 
-  for (const film of tousLesLieux.slice(0, 3)) {
+  const mieuxNotes = tousLesLieux
+    .filter((film) => typeof film.note === "number")
+    .sort((a, b) => b.note - a.note)
+    .slice(0, 10);
+
+  for (const film of mieuxNotes) {
     homeFilms.append(creerCarte(film));
   }
+}
+
+// 4.5 devient "4,5"
+function formaterNote(note) {
+  return note.toLocaleString("fr", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+}
+
+// 119093 devient "119 093"
+function formaterNombre(nombre) {
+  return nombre.toLocaleString("fr");
+}
+
+// Cinq étoiles, remplies selon la note (sur 5)
+function creerEtoiles(note) {
+  const etoiles = document.createElement("span");
+  etoiles.className = "stars";
+  etoiles.setAttribute("aria-hidden", "true");
+  etoiles.style.setProperty("--note", String(note / 5));
+  etoiles.textContent = "★★★★★";
+  return etoiles;
 }
 
 // Créer les filtres par humeur
@@ -169,6 +214,9 @@ function mettreAJourRecherche() {
     filmsTrouves.sort((a, b) => a.titre.localeCompare(b.titre, "fr"));
   } else if (sort === "recent") {
     filmsTrouves.sort((a, b) => b.annee - a.annee);
+  } else if (sort === "rating") {
+    // Les fiches sans note (proposées par le formulaire) vont à la fin
+    filmsTrouves.sort((a, b) => (b.note ?? -1) - (a.note ?? -1));
   }
 
   afficherLieux(filmsTrouves);
@@ -188,7 +236,9 @@ function showScreen(name) {
   });
 
   document.querySelector("#back-button").hidden = name === "home";
-  document.querySelector(".bottom-nav").hidden = name === "detail";
+  // Sur téléphone, la barre du bas disparaît sur la fiche détaillée.
+  // Sur ordinateur, le CSS la garde en haut de la page.
+  document.querySelector(".bottom-nav").classList.toggle("nav-cachee", name === "detail");
 
   document.querySelector("#nav-home").classList.toggle("active", name === "home");
   document.querySelector("#nav-search").classList.toggle("active", name === "search");
@@ -222,23 +272,131 @@ function showDetail(film) {
   const poster = document.querySelector("#detail-poster");
   poster.replaceChildren();
 
-  const image = document.createElement("img");
-  image.src = film.affiche;
-  image.alt = "Affiche de " + film.titre;
-  image.style.objectPosition = "center";
+  if (film.affiche) {
+    // Le cadre porte déjà role="img" et le nom : l'image elle-même a un alt vide.
+    const image = document.createElement("img");
+    image.src = film.affiche;
+    image.alt = "";
+    image.style.objectPosition = "center";
 
-  image.addEventListener("error", () => {
-    image.remove();
+    image.addEventListener("error", () => {
+      image.remove();
+      poster.setAttribute("aria-label", "Affiche indisponible pour " + film.titre);
+    });
+
+    poster.setAttribute("aria-label", "Affiche de " + film.titre);
+    poster.append(image);
+  } else {
     poster.setAttribute("aria-label", "Affiche indisponible pour " + film.titre);
-  });
+  }
 
-  poster.setAttribute("aria-label", "Affiche de " + film.titre);
-  poster.append(image);
+  afficherNote(film);
+  preparerBandeAnnonce(film);
 
   document.querySelector("#watch-message").textContent = "";
+  document.querySelector("#watch-button").hidden = !film.bandeAnnonce;
 
   showScreen("detail");
   document.querySelector("#detail-back").focus();
+}
+
+// Bloc "note des spectateurs" de la fiche détaillée
+function afficherNote(film) {
+  const bloc = document.querySelector("#detail-rating");
+  bloc.replaceChildren();
+
+  if (typeof film.note !== "number") {
+    bloc.hidden = true;
+    return;
+  }
+  bloc.hidden = false;
+
+  const valeur = document.createElement("p");
+  valeur.className = "rating-value";
+
+  const chiffre = document.createElement("strong");
+  chiffre.textContent = formaterNote(film.note);
+
+  const surCinq = document.createElement("span");
+  surCinq.textContent = " / 5";
+
+  const lu = document.createElement("span");
+  lu.className = "sr-only";
+  lu.textContent = "Note des spectateurs : " + formaterNote(film.note) + " sur 5.";
+
+  valeur.append(lu, creerEtoiles(film.note), chiffre, surCinq);
+
+  const source = document.createElement("p");
+  source.className = "rating-source";
+
+  let texte = "Spectateurs AlloCiné";
+  if (typeof film.nbNotes === "number") {
+    texte += " · " + formaterNombre(film.nbNotes) + " notes";
+  }
+  source.textContent = texte + " · ";
+
+  const lien = document.createElement("a");
+  lien.href = film.allocine;
+  lien.target = "_blank";
+  lien.rel = "noopener";
+  lien.textContent = "Voir sur AlloCiné";
+  source.append(lien);
+
+  bloc.append(valeur, source);
+}
+
+// La bande-annonce : une image cliquable d'abord, la vidéo YouTube seulement
+// après le clic. La page reste légère et YouTube ne charge rien avant.
+function preparerBandeAnnonce(film) {
+  const section = document.querySelector(".trailer-section");
+  const zone = document.querySelector("#trailer");
+  const lienZone = document.querySelector("#trailer-link");
+  zone.replaceChildren();
+  lienZone.replaceChildren();
+
+  if (!film.bandeAnnonce) {
+    section.hidden = true;
+    return;
+  }
+  section.hidden = false;
+
+  const bouton = document.createElement("button");
+  bouton.type = "button";
+  bouton.className = "trailer-play";
+  bouton.setAttribute("aria-label", "Lire la bande-annonce de " + film.titre);
+
+  const vignette = document.createElement("img");
+  vignette.src = "https://i.ytimg.com/vi/" + film.bandeAnnonce + "/hqdefault.jpg";
+  vignette.alt = "";
+  vignette.loading = "lazy";
+  vignette.addEventListener("error", () => vignette.remove());
+
+  const icone = document.createElement("span");
+  icone.className = "trailer-icon";
+  icone.setAttribute("aria-hidden", "true");
+  icone.textContent = "▶";
+
+  bouton.append(vignette, icone);
+  bouton.addEventListener("click", () => lancerBandeAnnonce(film));
+  zone.append(bouton);
+
+  const lien = document.createElement("a");
+  lien.href = "https://www.youtube.com/watch?v=" + film.bandeAnnonce;
+  lien.target = "_blank";
+  lien.rel = "noopener";
+  lien.textContent = "Ouvrir la bande-annonce sur YouTube";
+  lienZone.append(lien);
+}
+
+function lancerBandeAnnonce(film) {
+  const zone = document.querySelector("#trailer");
+  const video = document.createElement("iframe");
+  video.src = "https://www.youtube-nocookie.com/embed/" + film.bandeAnnonce + "?autoplay=1&rel=0";
+  video.title = "Bande-annonce de " + film.titre;
+  video.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+  video.allowFullscreen = true;
+  zone.replaceChildren(video);
+  video.focus();
 }
 
 // Retour à l'accueil
@@ -303,8 +461,19 @@ document.querySelector("#nav-search").addEventListener("click", () => {
   showSearch("");
 });
 
+// Le message s'écrit dans la page (pas de fenêtre alert), puis disparaît.
+const navMessage = document.querySelector("#nav-message");
+let navMessageTimer = null;
+
 document.querySelector("#nav-profile").addEventListener("click", () => {
-  alert("La section Profil sera ajoutée plus tard.");
+  navMessage.textContent = "La section Profil sera ajoutée plus tard.";
+  navMessage.hidden = false;
+
+  clearTimeout(navMessageTimer);
+  navMessageTimer = setTimeout(() => {
+    navMessage.hidden = true;
+    navMessage.textContent = "";
+  }, 3000);
 });
 
 // Boutons de retour
@@ -320,11 +489,11 @@ document.querySelector("#logo").addEventListener("click", (event) => {
   showHome();
 });
 
-// Bouton Voir le film
+// Bouton "Voir la bande-annonce" : descend jusqu'à la vidéo et la lance
 document.querySelector("#watch-button").addEventListener("click", () => {
-  if (currentFilm) {
-    document.querySelector("#watch-message").textContent =
-      "Aucun lien de diffusion n'est disponible pour " + currentFilm.titre + ".";
+  if (currentFilm && currentFilm.bandeAnnonce) {
+    document.querySelector(".trailer-section").scrollIntoView({ block: "center" });
+    lancerBandeAnnonce(currentFilm);
   }
 });
 

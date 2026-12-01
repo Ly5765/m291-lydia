@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -13,14 +12,15 @@
     <button class="icon-button back-icon" id="back-button"
       type="button" aria-label="Retour" hidden>←</button>
     <a class="logo" href="#" id="logo">Cine<span>Mood</span></a>
-    <button class="icon-button search-icon" id="search-button"
-      type="button" aria-label="Aller à la recherche">⌕</button>
+    <button class="icon-button search-icon" id="search-button" type="button">
+      <img src="icones/loupe.svg" alt="Aller à la recherche" width="26" height="26">
+    </button>
   </header>
 
   <main>
     <section id="home-screen" class="screen">
       <div class="search-box">
-        <span aria-hidden="true">⌕</span>
+        <img src="icones/loupe.svg" alt="" width="20" height="20">
         <input id="home-search" type="search"
           placeholder="Rechercher un film, un genre..."
           aria-label="Rechercher un film ou un genre">
@@ -29,28 +29,28 @@
       <section class="mood-section" aria-labelledby="mood-heading">
         <h1 id="mood-heading">Quel mood ce soir ?</h1>
         <div class="mood-grid">
-          <button class="mood-tile mood-comfort" data-mood="Réconfortant">
-            <span class="mood-symbol" aria-hidden="true">☕</span>
+          <button class="mood-tile" data-mood="Réconfortant">
+            <img class="mood-icone" src="icones/moods/reconfortant.svg" alt="" width="44" height="44">
             <span>Réconfortant</span>
           </button>
-          <button class="mood-tile mood-funny" data-mood="Drôle">
-            <span class="mood-symbol" aria-hidden="true">😂</span>
+          <button class="mood-tile" data-mood="Drôle">
+            <img class="mood-icone" src="icones/moods/drole.svg" alt="" width="44" height="44">
             <span>Drôle</span>
           </button>
-          <button class="mood-tile mood-scary" data-mood="Effrayant">
-            <span class="mood-symbol" aria-hidden="true">😱</span>
+          <button class="mood-tile" data-mood="Effrayant">
+            <img class="mood-icone" src="icones/moods/effrayant.svg" alt="" width="44" height="44">
             <span>Effrayant</span>
           </button>
-          <button class="mood-tile mood-romantic" data-mood="Romantique">
-            <span class="mood-symbol" aria-hidden="true">❤️</span>
+          <button class="mood-tile" data-mood="Romantique">
+            <img class="mood-icone" src="icones/moods/romantique.svg" alt="" width="44" height="44">
             <span>Romantique</span>
           </button>
-          <button class="mood-tile mood-thought" data-mood="Qui fait réfléchir">
-            <span class="mood-symbol" aria-hidden="true">🤔</span>
+          <button class="mood-tile" data-mood="Qui fait réfléchir">
+            <img class="mood-icone" src="icones/moods/reflechir.svg" alt="" width="44" height="44">
             <span>Qui fait réfléchir</span>
           </button>
-          <button class="mood-tile mood-mystery" data-mood="Mystérieux">
-            <span class="mood-symbol" aria-hidden="true">🫆</span>
+          <button class="mood-tile" data-mood="Mystérieux">
+            <img class="mood-icone" src="icones/moods/mysterieux.svg" alt="" width="44" height="44">
             <span>Mystérieux</span>
           </button>
         </div>
@@ -58,7 +58,7 @@
 
       <section class="film-section" aria-labelledby="home-films-heading">
         <div class="section-heading">
-          <h2 id="home-films-heading">Films pour toi</h2>
+          <h2 id="home-films-heading">Les mieux notés</h2>
           <button id="all-films-button" class="text-button"
             type="button" aria-label="Voir tous les films">→</button>
         </div>
@@ -69,85 +69,108 @@
 
     <section id="search-screen" class="screen" hidden>
       <div class="search-box">
-        <span aria-hidden="true">⌕</span>
+        <img src="icones/loupe.svg" alt="" width="20" height="20">
         <label for="film-search" class="sr-only">Chercher un film, un mood ou une année</label>
         <input id="film-search" type="search"
           placeholder="Rechercher un film, un genre...">
       </div>
 
-      <aside id="filter-list" class="filter-list" aria-label="Filtrer par mood"></aside>
+      <div class="search-layout">
+        <aside class="search-sidebar" aria-label="Filtrer par mood">
+          <h2 class="sidebar-title">Moods</h2>
+          <div id="filter-list" class="filter-list"></div>
+        </aside>
 
-      <div class="section-heading results-heading">
-        <div>
-          <h1>Films pour toi</h1>
-          <p id="results-count" class="muted"></p>
+        <div class="search-results">
+          <div class="section-heading results-heading">
+            <div>
+              <h1>Films pour toi</h1>
+              <p id="results-count" class="muted"></p>
+            </div>
+            <label class="sort-label">
+              <span class="sr-only">Trier les films</span>
+              <select id="sort-select">
+                <option value="popular">Populaires</option>
+                <option value="rating">Mieux notés</option>
+                <option value="title">Ordre alphabétique</option>
+                <option value="recent">Plus récents</option>
+              </select>
+            </label>
+          </div>
+          <div id="liste-cartes" class="film-grid"></div>
+          <p id="search-status" class="muted" role="status" hidden></p>
+          <p id="empty-message" class="muted" role="status" hidden>Aucun film trouvé. Essaie un autre mood ou une autre recherche.</p>
+
+          <form id="proposer">
+            <h2>Proposer un film</h2>
+            <label for="champ-titre">Titre du film</label>
+            <input type="text" id="champ-titre" name="titre">
+            <label for="champ-annee">Année de sortie</label>
+            <input type="text" id="champ-annee" name="annee" inputmode="numeric">
+            <p id="erreurs" aria-live="polite"></p>
+            <button type="submit">Proposer</button>
+          </form>
         </div>
-        <label class="sort-label">
-          <span class="sr-only">Trier les films</span>
-          <select id="sort-select">
-            <option value="popular">Populaires</option>
-            <option value="title">Ordre alphabétique</option>
-            <option value="recent">Plus récents</option>
-          </select>
-        </label>
       </div>
-      <div id="liste-cartes" class="film-grid"></div>
-      <p id="search-status" class="muted" role="status" hidden></p>
-      <p id="empty-message" class="muted" role="status" hidden>Aucun film trouvé. Essaie un autre mood ou une autre recherche.</p>
-
-      <form id="proposer">
-        <h2>Proposer un film</h2>
-        <label for="champ-titre">Titre du film</label>
-        <input type="text" id="champ-titre" name="titre">
-        <label for="champ-annee">Année de sortie</label>
-        <input type="text" id="champ-annee" name="annee" inputmode="numeric">
-        <p id="erreurs" aria-live="polite"></p>
-        <button type="submit">Proposer</button>
-      </form>
     </section>
 
     <section id="detail-screen" class="screen" hidden>
       <button class="detail-back" id="detail-back" type="button">← Retour</button>
-      <div id="detail-poster" class="detail-poster"
-        role="img" aria-label="Image du film"></div>
-      <div class="detail-content">
-        <h1 id="detail-title">Inception</h1>
-        <p class="metadata">
-          <span aria-hidden="true">🗓️</span>
-          <span id="detail-year">2010</span>
-          <span aria-hidden="true">·</span>
-          <span aria-hidden="true">🕚</span>
-          <span id="detail-duration">2h 28min</span>
-        </p>
-        <p id="detail-mood" class="mood-badge"> Mystérieux</p>
-        <h2 class="description-title">Synopsis</h2>
-        <p id="detail-description" class="description"></p>
-        <button id="watch-button" class="primary-button" type="button">
-          ▶ &nbsp; Voir le film
-        </button>
-        <button id="home-button" class="secondary-button" type="button">
-         ⌂ &nbsp; Retour à l'accueil
-        </button>
-        <p id="watch-message" class="muted" role="status"></p>
+
+      <div class="detail-layout">
+        <div id="detail-poster" class="detail-poster"
+          role="img" aria-label="Image du film"></div>
+
+        <div class="detail-content">
+          <h1 id="detail-title"></h1>
+          <p class="metadata">
+            <span aria-hidden="true">🗓️</span>
+            <span id="detail-year"></span>
+            <span aria-hidden="true">·</span>
+            <span aria-hidden="true">🕚</span>
+            <span id="detail-duration"></span>
+          </p>
+          <p id="detail-mood" class="mood-badge"></p>
+
+          <div id="detail-rating" class="rating-block"></div>
+
+          <h2 class="description-title">Synopsis</h2>
+          <p id="detail-description" class="description"></p>
+
+          <button id="watch-button" class="primary-button" type="button">
+            ▶ &nbsp; Voir la bande-annonce
+          </button>
+          <button id="home-button" class="secondary-button" type="button">
+           ⌂ &nbsp; Retour à l'accueil
+          </button>
+          <p id="watch-message" class="muted" role="status"></p>
+        </div>
       </div>
+
+      <section class="trailer-section" aria-labelledby="trailer-heading">
+        <h2 id="trailer-heading" class="description-title">Bande-annonce</h2>
+        <div id="trailer" class="trailer"></div>
+        <p id="trailer-link" class="muted"></p>
+      </section>
     </section>
   </main>
 
   <footer class="site-footer">
+    <p id="nav-message" class="nav-message" role="status" hidden></p>
     <nav class="bottom-nav" aria-label="Navigation principale">
       <button class="nav-item active" id="nav-home" type="button">
-        <span aria-hidden="true">⌂</span>Accueil
+        <img class="nav-icone" src="icones/maison.svg" alt="" width="24" height="24">Accueil
       </button>
       <button class="nav-item" id="nav-search" type="button">
-        <span aria-hidden="true">⌕</span>Recherche
+        <img class="nav-icone" src="icones/loupe.svg" alt="" width="24" height="24">Recherche
       </button>
       <button class="nav-item" id="nav-profile" type="button">
-        <span aria-hidden="true">♙</span>Profil
+        <img class="nav-icone" src="icones/profil.svg" alt="" width="24" height="24">Profil
       </button>
     </nav>
+    <p class="credits">Notes des spectateurs : AlloCiné. Bandes-annonces : YouTube.</p>
   </footer>
 
   <script src="app.js"></script>
 </body>
 </html>
-
