@@ -13,7 +13,7 @@ Site : https://ly5765.github.io/m291-lydia/
 | `icones/` | Les icônes SVG (Lucide et moods) |
 | `conception/` | Brief, persona, pitch, user flow, wireframes, propositions graphiques, critique, test utilisateur, audit d'accessibilité |
 | `exercices/` | Les exercices des semaines 3 à 13 |
-| `notes/` | Mon kit IA et ma fiche de révision pour l'entretien |
+| `notes/` | Mon kit IA |
 
 ## Choix de mise en page
 
@@ -49,28 +49,32 @@ Site : https://ly5765.github.io/m291-lydia/
 
 ## Écarts avec la maquette
 
-- **Maquette :** … **Code :** … **Pourquoi :** …
-- **Maquette :** … **Code :** … **Pourquoi :** …
+Les wireframes sont dans `conception/wireframes/`.
+
+- **Maquette :** l'accueil montre « Films pour toi », un grand film par ligne. **Code :** « Les mieux notés », en grille de 2 colonnes sur téléphone (jusqu'à 5 sur ordinateur). **Pourquoi :** on voit plus de films sans faire défiler, et la note AlloCiné aide à choisir.
+- **Maquette :** la recherche montre un seul mood choisi, avec une croix pour l'enlever. **Code :** une rangée de boutons « Tous » + les 6 moods, et un menu de tri. **Pourquoi :** on change de mood en un clic, sans revenir à l'accueil.
+- **Maquette :** la fiche a un bouton « Voir le film ». **Code :** « Voir la bande-annonce », avec la note et les étoiles. **Pourquoi :** je n'ai pas le droit de montrer le film entier ; la bande-annonce YouTube, si.
+- **Maquette :** pas de barre de navigation. **Code :** une barre en bas (Accueil, Recherche, Profil). **Pourquoi :** sur téléphone, le pouce atteint facilement le bas de l'écran pour changer de page.
 
 ## Journal IA
 
-### 1. …
-- **Outil et date :** …
-- **Ce que j'ai demandé :** …
-- **Ce que l'IA a rendu de faux ou d'inutile :** …
-- **Ce que j'ai corrigé à la main :** …
+### 1. Dessiner les six icônes des moods
+- **Outil et date :** Claude (claude.ai), avant le commit `dc53de9` du 01.12.2026
+- **Ce que j'ai demandé :** prompt non conservé. Je lui ai demandé six icônes SVG, une pour chaque mood de CineMood.
+- **Ce que l'IA a rendu de faux ou d'inutile :** les icônes ne reflétaient pas bien l'émotion voulue pour chaque mood.
+- **Ce que j'ai corrigé à la main :** j'ai redemandé à Claude, en précisant que chaque icône devait vraiment montrer l'émotion de son mood. J'ai regardé chaque nouvelle icône à côté de son mood avant de la garder dans `icones/moods/` (commit `dc53de9`).
 
-### 2. …
-- **Outil et date :** …
-- **Ce que j'ai demandé :** …
-- **Ce que l'IA a rendu de faux ou d'inutile :** …
-- **Ce que j'ai corrigé à la main :** …
+### 2. Compléter data.json jusqu'à 30 films (semaine 10)
+- **Outil et date :** ChatGPT (chatgpt.com), avant le commit `39cf430` du 03.11.2026
+- **Ce que j'ai demandé :** prompt non conservé. J'avais écrit les 10 premiers films moi-même ; je lui ai demandé de continuer la liste jusqu'à 30 films, avec les mêmes champs.
+- **Ce que l'IA a rendu de faux ou d'inutile :** certains résumés étaient trop longs ou trop vagues. Certains films étaient rangés dans un mood qui ne leur correspond pas : The Batman était classé « Effrayant », alors que c'est plutôt un film d'enquête.
+- **Ce que j'ai corrigé à la main :** j'ai raccourci et précisé les résumés trop longs ou trop vagues, et j'ai passé The Batman dans le mood « Mystérieux » (`data.json`). Les moods sont aussi mieux équilibrés : 6 films « Effrayant » au lieu de 7.
 
-### 3. …
-- **Outil et date :** …
-- **Ce que j'ai demandé :** …
-- **Ce que l'IA a rendu de faux ou d'inutile :** …
-- **Ce que j'ai corrigé à la main :** …
+### 3. Simplifier et commenter app.js, ranger le dépôt (semaine 14)
+- **Outil et date :** Claude (claude.ai), 14.12.2026
+- **Ce que j'ai demandé :** « aide moi a etre prete pour le test et le code il faudrait mettre des commentaires et le rendre le plus simple possible car je dois lexpliquer au prof apres »
+- **Ce que l'IA a rendu de faux ou d'inutile :** elle m'a donné des étapes pour VS Code alors que j'utilise GitHub Desktop, et le raccourci de navigation privée de Chrome (Cmd+Shift+N) alors que je suis sur Firefox (Cmd+Shift+P). J'ai copié par erreur un bout de ses instructions (« 4. Valide ») dans mon message de commit. Elle a aussi voulu supprimer un dossier elle-même : j'ai refusé et je l'ai supprimé moi-même.
+- **Ce que j'ai corrigé à la main :** en relisant le code, on a vu que le champ de recherche disait « Rechercher un film, un genre », alors que la recherche cherche dans le titre, le mood et l'année, pas le genre. Le texte est devenu « un mood » dans `index.html`. J'ai vérifié sur le site : en tapant un genre (« thriller »), on ne trouve aucun film, et en tapant un mood (« drôle »), les films s'affichent. J'ai aussi activé GitHub Pages et vérifié le 200 de `data.json` dans l'onglet Réseau (commit `415d7b1`).
 
 ## Sources des icônes
 
@@ -94,14 +98,14 @@ Si une affiche ne se charge pas, la carte affiche le titre du film sur un dégra
 
 | Ligne de la grille | Où j'en suis | Ce qui manque | Semaine prévue |
 | --- | --- | --- | --- |
-| Recevabilité : Pages en navigation privée | à vérifier | Ouvrir l'adresse Pages en navigation privée et voir les cartes. | 14 |
-| Recevabilité : data.json chargé par fetch | à vérifier | Contrôler le statut 200 de data.json dans l'onglet Network, sur Pages. | 14 |
+| Recevabilité : Pages en navigation privée | fait | | |
+| Recevabilité : data.json chargé par fetch | fait (200 dans Network, le 14.12) | | |
 | Recevabilité : HTML, CSS, JS seuls | fait | | |
 | 1. Pages, data.json (30 fiches), fetch | fait | | |
 | 2. Recherche ou filtre, formulaire #erreurs | fait | | |
 | 3. 3 micro-interactions, responsive, SVG | fait | | |
 | 4. Commits réguliers et parlants | à vérifier | Relire l'historique des commits sur GitHub. | 14 |
-| 5. README et journal IA | à moitié | Écarts avec la maquette et trois entrées du journal IA. | 15 |
+| 5. README et journal IA | fait | | |
 
 ## À propos de moi (semaine 1)
 Je suis médiamaticienne.
@@ -110,6 +114,6 @@ Je suis médiamaticienne.
 - Apprendre à utiliser l'IA pour coder.
 - Apprendre à faire une petite application fonctionnelle.
 ## Mon projet 
-Créer une interface sur le thème des voitures qui afficherais les informations d'une voiture à l'autre et les personnaliser.
+CineMood : une application qui propose un film selon l'humeur du moment. On choisit un mood (Drôle, Effrayant, Romantique…), on cherche ou on trie les films, et on ouvre une fiche avec la note des spectateurs et la bande-annonce.
 ## Comment me trouver
 - GitHub : Ly5765
