@@ -60,13 +60,21 @@ Les wireframes sont dans `conception/wireframes/`.
 
 ### 1. Dessiner les six icônes des moods
 - **Outil et date :** Claude (claude.ai), avant le commit `dc53de9` du 01.12.2026
-- **Ce que j'ai demandé :** prompt non conservé. Je lui ai demandé six icônes SVG, une pour chaque mood de CineMood.
+- **Ce que j'ai demandé :**
+  > Je crée une application qui permet de sélectionner son mood du jour. J'aimerais que tu me proposes 6 icônes différentes représentant chacune une émotion ou une humeur.
+  > Les six moods sont : 1. Réconfortant 2. Drôle 3. Effrayant 4. Romantique 5. Qui fait réfléchir 6. Mystérieux
+  > Je voudrais des icônes minimalistes, modernes, harmonieuses et facilement reconnaissables. Elles doivent toutes avoir le même style graphique, avec des formes simples et expressives.
+  > Fais en sorte que chaque icône représente vraiment l'émotion correspondante, et pas seulement un visage générique. Elles doivent être adaptées à une interface d'application.
 - **Ce que l'IA a rendu de faux ou d'inutile :** les icônes ne reflétaient pas bien l'émotion voulue pour chaque mood.
 - **Ce que j'ai corrigé à la main :** j'ai redemandé à Claude, en précisant que chaque icône devait vraiment montrer l'émotion de son mood. J'ai regardé chaque nouvelle icône à côté de son mood avant de la garder dans `icones/moods/` (commit `dc53de9`).
 
 ### 2. Compléter data.json jusqu'à 30 films (semaine 10)
 - **Outil et date :** ChatGPT (chatgpt.com), avant le commit `39cf430` du 03.11.2026
-- **Ce que j'ai demandé :** prompt non conservé. J'avais écrit les 10 premiers films moi-même ; je lui ai demandé de continuer la liste jusqu'à 30 films, avec les mêmes champs.
+- **Ce que j'ai demandé :**
+  > J'ai commencé une liste de 10 films dans mon fichier data.json. J'aimerais que tu continues cette liste pour arriver à 30 films au total.
+  > Garde exactement la même structure JSON que les 10 premiers films. Ajoute 20 nouveaux films en faisant attention à ne pas répéter ceux qui sont déjà présents.
+  > Pour chaque film, conserve les mêmes informations et propriétés que dans les entrées existantes.
+  > Je veux obtenir un fichier data.json complet, propre, valide et directement utilisable dans mon projet.
 - **Ce que l'IA a rendu de faux ou d'inutile :** certains résumés étaient trop longs ou trop vagues. Certains films étaient rangés dans un mood qui ne leur correspond pas : The Batman était classé « Effrayant », alors que c'est plutôt un film d'enquête.
 - **Ce que j'ai corrigé à la main :** j'ai raccourci et précisé les résumés trop longs ou trop vagues, et j'ai passé The Batman dans le mood « Mystérieux » (`data.json`). Les moods sont aussi mieux équilibrés : 6 films « Effrayant » au lieu de 7.
 
