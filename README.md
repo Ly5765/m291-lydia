@@ -104,7 +104,7 @@ Si une affiche ne se charge pas, la carte affiche le titre du film sur un dégra
 | 1. Pages, data.json (30 fiches), fetch | fait | | |
 | 2. Recherche ou filtre, formulaire #erreurs | fait | | |
 | 3. 3 micro-interactions, responsive, SVG | fait | | |
-| 4. Commits réguliers et parlants | à vérifier | Relire l'historique des commits sur GitHub. | 14 |
+| 4. Commits réguliers et parlants | fait | | |
 | 5. README et journal IA | fait | | |
 
 ## À propos de moi (semaine 1)
