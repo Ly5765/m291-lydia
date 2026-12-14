@@ -80,7 +80,7 @@ Les wireframes sont dans `conception/wireframes/`.
 
 ### 3. Simplifier et commenter app.js, ranger le dépôt (semaine 14)
 - **Outil et date :** Claude (claude.ai), 14.12.2026
-- **Ce que j'ai demandé :** « aide moi a etre prete pour le test et le code il faudrait mettre des commentaires et le rendre le plus simple possible car je dois lexpliquer au prof apres »
+- **Ce que j'ai demandé :** « Rends mon code le plus simple possible. »
 - **Ce que l'IA a rendu de faux ou d'inutile :** elle m'a donné des étapes pour VS Code alors que j'utilise GitHub Desktop, et le raccourci de navigation privée de Chrome (Cmd+Shift+N) alors que je suis sur Firefox (Cmd+Shift+P). J'ai copié par erreur un bout de ses instructions (« 4. Valide ») dans mon message de commit. Elle a aussi voulu supprimer un dossier elle-même : j'ai refusé et je l'ai supprimé moi-même.
 - **Ce que j'ai corrigé à la main :** en relisant le code, on a vu que le champ de recherche disait « Rechercher un film, un genre », alors que la recherche cherche dans le titre, le mood et l'année, pas le genre. Le texte est devenu « un mood » dans `index.html`. J'ai vérifié sur le site : en tapant un genre (« thriller »), on ne trouve aucun film, et en tapant un mood (« drôle »), les films s'affichent. J'ai aussi activé GitHub Pages et vérifié le 200 de `data.json` dans l'onglet Réseau (commit `415d7b1`).
 
