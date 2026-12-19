@@ -87,6 +87,13 @@ function formaterNombre(nombre) {
   return nombre.toLocaleString("fr");
 }
 
+// Enlève les accents pour que "drole" trouve "Drôle" (correction après le test 6).
+// normalize("NFD") sépare chaque lettre de son accent : "ô" devient "o" + "^".
+// replace enlève ensuite tous les accents (les signes de \u0300 à \u036f).
+function sansAccents(texte) {
+  return texte.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
 // Écrit le même message d'état sur l'accueil et sur l'écran de recherche.
 // Un message vide ("") cache la zone de la recherche.
 function afficherEtat(message) {
@@ -250,8 +257,8 @@ function afficherFiltres() {
 // LE CŒUR DE LA RECHERCHE. Appelée à chaque lettre tapée, filtre ou tri.
 // 1) on garde les films qui correspondent, 2) on trie, 3) on affiche.
 function mettreAJourRecherche() {
-  // Ce qu'on a tapé, sans espaces autour, en minuscules
-  const motCherche = champRecherche.value.trim().toLowerCase();
+  // Ce qu'on a tapé, sans espaces autour, en minuscules, sans accents
+  const motCherche = sansAccents(champRecherche.value.trim().toLowerCase());
 
   // 1) FILTRER
   const filmsTrouves = tousLesFilms.filter(function (film) {
@@ -259,7 +266,8 @@ function mettreAJourRecherche() {
     const bonMood = moodChoisi === "" || film.mood === moodChoisi;
 
     // Le mot tapé est-il dans le titre, le mood ou l'année ?
-    const texte = (film.titre + " " + film.mood + " " + film.annee).toLowerCase();
+    // (on enlève aussi les accents ici, pour comparer pareil des deux côtés)
+    const texte = sansAccents((film.titre + " " + film.mood + " " + film.annee).toLowerCase());
     const bonMot = texte.includes(motCherche);
 
     return bonMood && bonMot;
