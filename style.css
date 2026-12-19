@@ -265,7 +265,7 @@ img {
 
 .mood-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: stretch;
   gap: 12px;
   margin-top: 16px;
@@ -691,7 +691,7 @@ img {
   bottom: 0;
   left: 0;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
   padding:
     8px max(12px, env(safe-area-inset-right))
@@ -859,7 +859,7 @@ img {
 
 @media (min-width: 600px) {
   .film-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -1303,7 +1303,7 @@ button:hover {
   }
 
   .search-results .film-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

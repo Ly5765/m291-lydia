@@ -11,8 +11,9 @@ Site : https://ly5765.github.io/m291-lydia/
 | `index.html`, `style.css`, `app.js` | Le site CineMood (structure, apparence, comportement) |
 | `data.json` | Les 30 fiches de films, chargées par `fetch` |
 | `icones/` | Les icônes SVG (Lucide et moods) |
-| `conception/` | Brief, persona, pitch, user flow, wireframes, propositions graphiques, critique, test utilisateur, audit d'accessibilité |
-| `exercices/` | Les exercices des semaines 3 à 13 |
+| `UX.md` | Ma recherche UX : persona, du brief au site, les cinq critères avec preuves |
+| `TESTS.md` | Mon plan de test, le test croisé, mes corrections et le nouveau test |
+| `design/` | Brief, persona, pitch, user flow, wireframes, propositions graphiques, critique, test utilisateur, audit d'accessibilité |
 | `notes/` | Mon kit IA |
 
 ## Choix de mise en page
@@ -29,7 +30,6 @@ Site : https://ly5765.github.io/m291-lydia/
 - La recherche filtre les films à chaque lettre tapée, dans le titre, le mood et l’année. Un message s’affiche quand aucun film ne correspond.
 - Le formulaire « Proposer un film » vérifie deux règles : un titre d’au moins 2 caractères et une année entre 1895 et 2026. Les erreurs s’affichent dans la zone `#erreurs`, sans `alert`.
 - Les fiches ajoutées par le formulaire restent affichées jusqu'au rechargement de la page : il n'y a pas de serveur pour les enregistrer. Elles n'ont pas d'affiche : la carte montre alors le titre sur un dégradé.
-- Le bouton « Profil » n'ouvre pas encore de page : il écrit un message dans la page pendant 3 secondes, lui aussi sans `alert`.
 
 ## Notes, bandes-annonces et affiches
 
@@ -49,12 +49,21 @@ Site : https://ly5765.github.io/m291-lydia/
 
 ## Écarts avec la maquette
 
-Les wireframes sont dans `conception/wireframes/`.
+Les wireframes sont dans `design/wireframes/`.
 
 - **Maquette :** l'accueil montre « Films pour toi », un grand film par ligne. **Code :** « Les mieux notés », en grille de 2 colonnes sur téléphone (jusqu'à 5 sur ordinateur). **Pourquoi :** on voit plus de films sans faire défiler, et la note AlloCiné aide à choisir.
 - **Maquette :** la recherche montre un seul mood choisi, avec une croix pour l'enlever. **Code :** une rangée de boutons « Tous » + les 6 moods, et un menu de tri. **Pourquoi :** on change de mood en un clic, sans revenir à l'accueil.
 - **Maquette :** la fiche a un bouton « Voir le film ». **Code :** « Voir la bande-annonce », avec la note et les étoiles. **Pourquoi :** je n'ai pas le droit de montrer le film entier ; la bande-annonce YouTube, si.
-- **Maquette :** pas de barre de navigation. **Code :** une barre en bas (Accueil, Recherche, Profil). **Pourquoi :** sur téléphone, le pouce atteint facilement le bas de l'écran pour changer de page.
+- **Maquette :** pas de barre de navigation. **Code :** une barre en bas (Accueil, Recherche). **Pourquoi :** sur téléphone, le pouce atteint facilement le bas de l'écran pour changer de page.
+- **Maquette :** les propositions graphiques (`design/propositions/`) ont un onglet « Profil » dans la barre du bas. **Code :** pas de Profil, la barre a seulement Accueil et Recherche. **Pourquoi :** un profil demande un compte, et Maélys ne veut aucune inscription.
+
+## Ce que j'ai ajouté
+
+L'exemple vu en classe (les lieux du phare) n'a ni note, ni vidéo. Ces deux éléments sont propres à CineMood et pensés pour Maélys, ma persona, qui hésite longtemps le soir et ne veut pas passer d'une plateforme à l'autre.
+
+- **La note des spectateurs AlloCiné.** **Ce que c'est :** la note sur 5 sur chaque carte, une section « Les mieux notés » sur l'accueil et un tri « Mieux notés » dans la recherche. **Pourquoi pour Maélys :** quand elle hésite entre deux films du même mood, la note l'aide à trancher sans ouvrir un autre site. **Où le voir :** en haut à droite de chaque affiche, sur l'accueil, et dans le menu de tri de la recherche.
+- **La bande-annonce dans la fiche.** **Ce que c'est :** une image avec ▶ ; la vidéo YouTube se charge seulement après le clic. **Pourquoi pour Maélys :** elle confirme son choix sans quitter l'application, et la page reste rapide sur son téléphone. **Où le voir :** fiche détaillée d'un film, bouton « Voir la bande-annonce ».
+- **Alternative écartée :** le bouton « Voir le film » de ma maquette. Je n'ai pas le droit de montrer un film entier, et le regarder demanderait un compte sur une plateforme, alors que Maélys ne veut pas d'inscription. La bande-annonce le remplace.
 
 ## Journal IA
 
@@ -92,7 +101,6 @@ Les icônes viennent de [Lucide](https://lucide.dev), licence ISC (utilisation e
 
 - `icones/maison.svg` : icône « house » de Lucide, licence ISC. Bouton « Accueil », à côté du mot, donc `alt=""`.
 - `icones/loupe.svg` : icône « search » de Lucide, licence ISC. Bouton « Recherche » (`alt=""`, le mot est à côté) et bouton seul en haut de page (`alt="Aller à la recherche"`).
-- `icones/profil.svg` : icône « user » de Lucide, licence ISC. Bouton « Profil », à côté du mot, donc `alt=""`.
 
 Tous les boutons à icône font au moins 44 × 44 pixels.
 
@@ -102,18 +110,25 @@ Les affiches sont les affiches officielles des films. Elles appartiennent à leu
 
 Si une affiche ne se charge pas, la carte affiche le titre du film sur un dégradé.
 
-## État du projet (semaine 14)
+## État du projet (grille version 2, mis à jour le 19.12)
 
 | Ligne de la grille | Où j'en suis | Ce qui manque | Semaine prévue |
 | --- | --- | --- | --- |
-| Recevabilité : Pages en navigation privée | fait | | |
+| Recevabilité : Pages en navigation privée | fait | Demander au prof : adresse GitHub Pages ou mediamatique.ch ? | 15 |
 | Recevabilité : data.json chargé par fetch | fait (200 dans Network, le 14.12) | | |
 | Recevabilité : HTML, CSS, JS seuls | fait | | |
-| 1. Pages, data.json (30 fiches), fetch | fait | | |
+| Recevabilité : dossier release/ | à faire | Dossier `release/`, `RELEASE.md`, commit « Release finale » | 19 |
+| 1. Site en ligne, data.json (30 fiches), fetch | fait | | |
 | 2. Recherche ou filtre, formulaire #erreurs | fait | | |
 | 3. 3 micro-interactions, responsive, SVG | fait | | |
-| 4. Commits réguliers et parlants | fait | | |
+| 4. Commits réguliers et parlants | fait pour la semaine 14 | Au moins un commit en semaines 15, 16 et 17 | 15 à 17 |
 | 5. README et journal IA | fait | | |
+| 6. Tests (TESTS.md) | à moitié | Plan écrit, à jouer sur le site ; test croisé ; 2 corrections ; nouveau test | 16 et 17 |
+| 7. Recherche UX (UX.md) | à moitié | Parties 1 à 3 et 5 faites ; partie 4 après le test croisé | 16 |
+| 8. Créativité (« Ce que j'ai ajouté ») | fait | | |
+| 9. Rendu professionnel (8 contrôles) | fait | | |
+| 10. HTML, CSS et JavaScript seuls | fait | | |
+| 11. Dossier release/ | à faire | | 19 |
 
 ## À propos de moi (semaine 1)
 Je suis médiamaticienne.

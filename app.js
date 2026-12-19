@@ -574,21 +574,6 @@ document.getElementById("watch-button").addEventListener("click", function () {
   lancerBandeAnnonce(filmOuvert);
 });
 
-// Bouton "Profil" : pas encore de page. Un message s'écrit DANS la page
-// (pas de alert), puis disparaît après 3 secondes.
-const messageProfil = document.getElementById("nav-message");
-let minuteur = null;
-
-document.getElementById("nav-profile").addEventListener("click", function () {
-  messageProfil.textContent = "La section Profil sera ajoutée plus tard.";
-  messageProfil.hidden = false;
-
-  clearTimeout(minuteur); // si on clique 2 fois, on recommence les 3 secondes
-  minuteur = setTimeout(function () {
-    messageProfil.hidden = true;
-  }, 3000); // 3000 millisecondes = 3 secondes
-});
-
 
 // ---------------------------------------------------------------------
 // 8. CHARGER data.json AVEC FETCH (semaine 11)
